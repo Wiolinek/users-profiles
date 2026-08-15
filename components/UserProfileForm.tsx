@@ -83,7 +83,7 @@ export default function UserProfileForm({
             <div className="flex flex-col sm:flex-row gap-6 mb-14">
                 <div className="flex flex-col gap-6 sm:w-1/2">
                     <label className="flex flex-col gap-2 uppercase">
-                        First name
+                        <span>First name <span className="text-red">*</span></span>
                         <input
                             name="firstName"
                             type="text"
@@ -93,7 +93,7 @@ export default function UserProfileForm({
                         />
                     </label>
                     <label className="flex flex-col gap-2 uppercase">
-                        Last name
+                        <span>Last name <span className="text-red">*</span></span>
                         <input
                             name="lastName"
                             type="text"
@@ -103,7 +103,7 @@ export default function UserProfileForm({
                         />
                     </label>
                     <label className="flex flex-col gap-2 uppercase">
-                        Birth date
+                        <span>Birth date <span className="text-red">*</span></span>
                         <input
                             name="birthDate"
                             type="date"
@@ -118,7 +118,7 @@ export default function UserProfileForm({
                         />
                     </label>
                     <label className="flex flex-col gap-2 uppercase">
-                        Photo URL
+                        <span>Photo URL <span className="text-red">*</span></span>
                         <input
                             name="photo"
                             type="url"
@@ -152,7 +152,7 @@ export default function UserProfileForm({
                     </label>
                 </div>
                 <label className="flex flex-col gap-2 sm:w-1/2 h-fit tiptap">
-                    Description
+                    <span>Description <span className="text-red">*</span></span>
                     <Tiptap
                         description={userData?.richText || ""}
                         onChange={setRichTextContent}

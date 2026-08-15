@@ -33,7 +33,7 @@ export default function LoginForm() {
         >
             <div className="flex flex-col gap-6">
                 <label className="flex flex-col gap-2 uppercase">
-                    Email Address
+                    <span>Email Address <span className="text-red">*</span></span>
                     <input
                         name="email"
                         type="email"
@@ -42,7 +42,7 @@ export default function LoginForm() {
                     />
                 </label>
                 <label className="flex flex-col gap-2 uppercase">
-                    Password
+                    <span>Password <span className="text-red">*</span></span>
                     <div className="relative">
                         <input
                             name="password"
