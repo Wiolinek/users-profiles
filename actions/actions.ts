@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/db";
+import { isValidPicsumPhotoUrl } from "@/utils/helper";
 
 export async function addUserProfile(formData: FormData) {
   const firstName = formData.get("firstName") as string;
@@ -11,6 +12,10 @@ export async function addUserProfile(formData: FormData) {
 
   if (!firstName || !lastName || !birthDate || !photo || !richText) {
     throw new Error("All fields are required.");
+  }
+
+  if (!isValidPicsumPhotoUrl(photo)) {
+    throw new Error("Photo URL must start with https://fastly.picsum.photos/id");
   }
 
   try {
@@ -39,6 +44,10 @@ export async function updateUserProfile(formData: FormData, id: string) {
 
   if (!firstName || !lastName || !birthDate || !photo || !richText) {
     throw new Error("All fields are required.");
+  }
+
+  if (!isValidPicsumPhotoUrl(photo)) {
+    throw new Error("Photo URL must start with https://fastly.picsum.photos/id");
   }
 
   try {

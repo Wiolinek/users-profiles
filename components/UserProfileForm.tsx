@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LuTrash2, LuSend } from "react-icons/lu";
 import dayjs from "dayjs";
 import { deleteUserProfile } from "@/actions/actions";
+import { isValidPicsumPhotoUrl, PICSUM_PHOTO_PLACEHOLDER } from "@/utils/helper";
 import { UserProfileType } from "@/types/user.interface";
 import Tiptap from "@/components/Tiptap";
 import Button from "@/components//Button";
@@ -47,6 +47,12 @@ export default function UserProfileForm({
         setError("");
 
         const form = e.currentTarget;
+        const photo = (form.elements.namedItem("photo") as HTMLInputElement).value.trim();
+        if (!isValidPicsumPhotoUrl(photo)) {
+            setError("Photo URL must start with https://fastly.picsum.photos/id");
+            return;
+        }
+
         const plainText = richTextContent.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
         if (!plainText) {
             setError("Please fill in the description.");
@@ -115,13 +121,16 @@ export default function UserProfileForm({
                         Photo URL
                         <input
                             name="photo"
-                            type="text"
+                            type="url"
                             required
+                            placeholder={PICSUM_PHOTO_PLACEHOLDER}
+                            pattern="https://fastly\.picsum\.photos/id.*"
+                            title="URL must start with https://fastly.picsum.photos/id"
                             className="border-2 rounded-md p-2"
                             defaultValue={userData?.photo || ""}
                         />
                         <span className="text-sm flex gap-1 lowercase">
-                            Choose from
+                            Use a direct image URL, e.g. from
                             <Link
                                 href="https://picsum.photos/images"
                                 target="_blank"
@@ -132,12 +141,12 @@ export default function UserProfileForm({
                             </Link>
                         </span>
                         {userData?.photo && (
-                            <Image
+                            // User-provided URLs can be any host; next/image would crash on unknown ones.
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
                                 className="w-full h-auto object-cover overflow-hidden"
                                 src={userData.photo}
                                 alt={`${userData.firstName} ${userData.lastName}`}
-                                width={300}
-                                height={126}
                             />
                         )}
                     </label>
