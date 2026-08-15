@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, redirect } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LuTrash2, LuSend } from "react-icons/lu";
 import dayjs from "dayjs";
 import { deleteUserProfile } from "@/actions/actions";
@@ -27,6 +27,7 @@ export default function UserProfileForm({
     const [richTextContent, setRichTextContent] = useState(userData?.richText || "");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [error, setError] = useState("");
 
     const deleteUserProfileHandler = async (id: string) => {
         setIsDeleting(true);
@@ -43,21 +44,27 @@ export default function UserProfileForm({
 
     const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setError("");
+
+        const form = e.currentTarget;
+        const plainText = richTextContent.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+        if (!plainText) {
+            setError("Please fill in the description.");
+            return;
+        }
+
         setIsSubmitting(true);
-        const formData = new FormData(e.currentTarget);
+        const formData = new FormData(form);
         formData.append("richText", richTextContent);
 
         try {
             await action(formData, id!);
-            setIsSubmitting(false);
-        } catch (error) {
-            console.error("Submission failed:", error);
+            router.push("/users");
+        } catch (err) {
+            console.error("Submission failed:", err);
+            setError(err instanceof Error ? err.message : "Submission failed.");
         } finally {
-            if (pathname !== "/users/new-user") {
-                redirect("/users")
-            } else {
-                window.location.reload();
-            }
+            setIsSubmitting(false);
         }
     };
 
@@ -143,6 +150,7 @@ export default function UserProfileForm({
                     />
                 </label>
             </div>
+            {error && <p className="text-red mb-4">{error}</p>}
             <div className="flex flex-wrap gap-3 justify-between w-full">
                 {pathname !== "/users/new-user" && (
                     <Button

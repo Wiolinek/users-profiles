@@ -1,8 +1,7 @@
+"use client";
+
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Italic from "@tiptap/extension-italic";
-import Bold from "@tiptap/extension-bold";
-import Heading from "@tiptap/extension-heading";
 import Underline from "@tiptap/extension-underline";
 import Toolbar from "@/components/Toolbar";
 
@@ -12,14 +11,11 @@ interface TiptapProps {
 }
 
 export default function Tiptap({ description, onChange }: Readonly<TiptapProps>) {
-
     const editor = useEditor({
+        immediatelyRender: false,
         extensions: [
             StarterKit,
-            Italic,
-            Bold,
             Underline,
-            Heading,
         ],
         content: description,
         editorProps: {
